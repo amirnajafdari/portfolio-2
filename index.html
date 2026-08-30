@@ -128,14 +128,24 @@
       <div class="pgrid">
 
         <div class="pcard">
-          <figure><img src="images/project-conveyor-fmc.jpg" alt="Conveyor system for FMC"></figure>
+          <figure class="gallery" data-images='["images/project-conveyor-fmc-1.png","images/project-conveyor-fmc-2.png","images/project-conveyor-fmc-3.png"]'>
+            <img src="images/project-conveyor-fmc-1.png" alt="Conveyor system for FMC">
+            <button type="button" class="gal-arr gal-prev" aria-label="Previous image">◀</button>
+            <button type="button" class="gal-arr gal-next" aria-label="Next image">▶</button>
+            <div class="gal-dots"></div>
+          </figure>
           <span class="tag">FMC</span>
           <h3>Conveyor</h3>
           <p>Bespoke conveyor system for industrial material handling — full 3D CAD with manufacturing drawings, BOM and assembly documentation ready for fabrication.</p>
         </div>
 
         <div class="pcard">
-          <figure><img src="images/project-tea-maker.jpg" alt="Tea maker product design for Hardstone"></figure>
+          <figure class="gallery" data-images='["images/project-tea-maker-1.jpg","images/project-tea-maker-2.jpg","images/project-tea-maker-3.jpg","images/project-tea-maker-4.jpg","images/project-tea-maker-5.jpg"]'>
+            <img src="images/project-tea-maker-1.jpg" alt="Tea maker product design for Hardstone">
+            <button type="button" class="gal-arr gal-prev" aria-label="Previous image">◀</button>
+            <button type="button" class="gal-arr gal-next" aria-label="Next image">▶</button>
+            <div class="gal-dots"></div>
+          </figure>
           <span class="tag">Hardstone</span>
           <h3>Tea Maker</h3>
           <p>Full-cycle product design from concept to manufacture-ready 3D CAD — glass body geometry, injection-moulded housing and ergonomic handle.</p>
@@ -293,5 +303,34 @@
 
 </div>
 
+<script>
+document.querySelectorAll('figure.gallery').forEach(function (fig) {
+  var images = JSON.parse(fig.getAttribute('data-images'));
+  if (images.length < 2) return;
+  var img = fig.querySelector('img');
+  var dotsWrap = fig.querySelector('.gal-dots');
+  var i = 0;
+  images.forEach(function (_, idx) {
+    var d = document.createElement('span');
+    if (idx === 0) d.className = 'on';
+    dotsWrap.appendChild(d);
+  });
+  function show(n) {
+    i = (n + images.length) % images.length;
+    img.src = images[i];
+    dotsWrap.querySelectorAll('span').forEach(function (d, idx) {
+      d.className = idx === i ? 'on' : '';
+    });
+  }
+  fig.querySelector('.gal-prev').addEventListener('click', function (e) {
+    e.stopPropagation();
+    show(i - 1);
+  });
+  fig.querySelector('.gal-next').addEventListener('click', function (e) {
+    e.stopPropagation();
+    show(i + 1);
+  });
+});
+</script>
 </body>
 </html>
